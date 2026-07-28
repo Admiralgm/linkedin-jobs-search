@@ -1,0 +1,29 @@
+# LinkedIn auth cookie — NEVER commit
+li_at_cookie.txt
+*li_at*
+
+# Tracker files (personal job application data)
+*TRACKER*
+*tracker*.txt
+
+# JD files (scraped job descriptions)
+JD_FILES/
+
+# Config files
+config.yaml
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Backups
+*.bak
+*.bak.*
