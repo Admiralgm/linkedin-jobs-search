@@ -17,9 +17,9 @@ Scrape LinkedIn Jobs for User's target roles: UN/ICT/AI/Telecom/Director positio
 
 1. **LinkedIn Authentication Cookie**:
    ```bash
-   export LI_AT_COOKIE=$(cat references/li_at_cookie.txt)  # DO NOT COMMIT this file
+   export LI_AT_COOKIE=$(cat skills/linkedin-jobs-search/references/li_at_cookie.txt)
    ```
-   The cookie is saved in `references/li_at_cookie.txt` (gitignored — never committed). Get a fresh one from browser DevTools → Application → Cookies → li_at if scraping stops producing results.
+   The cookie is saved in the skill's `references/li_at_cookie.txt`. Get a fresh one from browser DevTools → Application → Cookies → li_at if scraping stops producing results.
    
    **Note:** Anonymous mode (no LI_AT_COOKIE) still works for ~50% of queries but skips most global queries instantly. Authenticated mode is strongly preferred.
 
@@ -51,7 +51,7 @@ Scrape LinkedIn Jobs for User's target roles: UN/ICT/AI/Telecom/Director positio
 
 ```bash
 cd ~/Downloads/DATA_REPOSITORY/WORKDIR
-LI_AT_COOKIE=$(cat references/li_at_cookie.txt) \  # gitignored
+LI_AT_COOKIE=$(cat skills/linkedin-jobs-search/references/li_at_cookie.txt) \
   /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 linkedin_job_scraper.py
 ```
 
@@ -161,7 +161,7 @@ When the user wants to target only a specific location (e.g. "Serbia only"), cre
 
 Reference: `~/Downloads/DATA_REPOSITORY/WORKDIR/LINKEDIN-VACANCIES-TRACKER.txt` (reformatted 2026-06-29)
 
-**NON-UN-VACANCIES-TRACKER.txt format** (general-job-scoring-engine output):
+**NON-UN-VACANCIES-TRACKER.txt format** (vaccancy-compatibility-scoring-engine output):
 - 🔴 = 90+  TOP PRIORITY
 - 🟠 = 82-89 APPLY STRONGLY
 - 🟡 = 74-81 APPLY SELECTIVELY
@@ -188,9 +188,9 @@ User often reports back which positions he applied to. When he does:
 
 ## Post-Scrape Scoring — ALL LinkedIn Vacancies
 
-**🚨 CRITICAL: The old keyword-capped 0-22 scoring system is OBSOLETE.** The user will react with fury if they see scores like "22" — they expect real 100-point evidence-based scoring. Every LinkedIn scrape must be followed by full scoring using the **general-job-scoring-engine** (8-parameter, 100-point scale).
+**🚨 CRITICAL: The old keyword-capped 0-22 scoring system is OBSOLETE.** The user will react with fury if they see scores like "22" — they expect real 100-point evidence-based scoring. Every LinkedIn scrape must be followed by full scoring using the **vaccancy-compatibility-scoring-engine** (unified v7.0.0, 8-parameter, 100-point scale).
 
-Load the **general-job-scoring-engine** skill and run the full batch workflow:
+Load the **vaccancy-compatibility-scoring-engine** skill and run the full batch workflow:
 
 ### Step 1: Title-based hard-filter pass
 Scan all filenames without reading JDs. Broad disqualification categories:

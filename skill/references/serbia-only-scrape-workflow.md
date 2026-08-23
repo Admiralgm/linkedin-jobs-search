@@ -42,7 +42,7 @@ ls JD_FILES/LINKEDIN/LI_*.md | wc -l
 Previous total was N. Subtract N to get new count.
 
 ### 5. Post-scrape scoring workflow
-See general-job-scoring-engine skill → Mode B (Batch Scoring).
+See vaccancy-compatibility-scoring-engine skill → §18 (Rapid and batch triage).
 
 ## Runtime
 - 2026-06-14: 5 queries, 133 fetched (44 new), 1081 seconds (~18 min)
